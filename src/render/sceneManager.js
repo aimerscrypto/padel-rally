@@ -20,11 +20,12 @@ import { createPerfMonitor } from './perfMonitor.js';
  * Owns the Three.js WebGLRenderer, scene lighting (1 shadow-casting sun + hemi light),
  * court mesh, 4 low-poly players, ball/VFX, camera rig, and resize/orientation handling.
  */
-export function createSceneManager({ canvas, externalLogoImg = null }) {
+export function createSceneManager({ canvas, externalLogoImg = null, preserveDrawingBuffer = false }) {
   const renderer = new WebGLRenderer({
     canvas,
     antialias: true,
-    powerPreference: 'high-performance'
+    powerPreference: 'high-performance',
+    preserveDrawingBuffer
   });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;

@@ -3,8 +3,8 @@
 ## Live Demo & Repository
 - **Live Playable Link (GitHub Pages, verified HTTP 200):** https://aimerscrypto.github.io/padel-rally/
 - **Public GitHub Repo:** https://github.com/aimerscrypto/padel-rally
-- **Static Embed Folder (`dist/`):** **571,171 bytes (~557.8 KB total, ~150.5 KB gzipped)** — well under the 3 MB budget (`index.html` 962 B, CSS 7.40 kB, JS 562.81 kB, `.nojekyll` 0 B).
-- **Gameplay Showcase Video (`gameplay.mp4`):** 23.0 s, 1280×720 H.264 @ 30 fps (**1,556,080 bytes / ~1.48 MB**).
+- **Static Embed Folder (`dist/`):** **571,313 bytes (~557.9 KB total, ~150.6 KB gzipped)** — well under the 3 MB budget (`index.html` 962 B, CSS 7.40 kB, JS 562.96 kB, `.nojekyll` 0 B).
+- **Gameplay Showcase Video (`gameplay.mp4`):** 22.0 s, 1280×720 H.264 @ 30 fps (**12,373,547 bytes / ~11.8 MB**).
 
 ---
 

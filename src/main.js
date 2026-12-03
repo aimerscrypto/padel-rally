@@ -14,8 +14,13 @@ async function boot() {
 
   const sound = createSoundEngine();
   const externalLogoImg = await loadExternalBrandLogo();
+  const captureMode = new URLSearchParams(window.location.search).get('capture') === '1';
 
-  const scene = createSceneManager({ canvas, externalLogoImg });
+  const scene = createSceneManager({
+    canvas,
+    externalLogoImg,
+    preserveDrawingBuffer: captureMode
+  });
 
   let hud = null;
   let lastTiming = null;

@@ -78,26 +78,32 @@ async function main() {
   const browser = await launchBrowser();
 
   const FPS = 24;
-  const DURATION_SEC = 23;
-  const TOTAL_FRAMES = FPS * DURATION_SEC; // 552 frames -> exact 23.0s video
+  const DURATION_SEC = 22;
+  const TOTAL_FRAMES = FPS * DURATION_SEC; // 528 frames -> 22.0s video
 
   try {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     const page = await context.newPage();
     const cdp = await context.newCDPSession(page);
 
-    await page.goto(url, { waitUntil: 'load', timeout: 30000 });
+    await page.goto(`${url}?capture=1`, { waitUntil: 'load', timeout: 30000 });
     await page.waitForFunction(() => Boolean(window.__PADEL__), { timeout: 25000 });
 
     await page.evaluate(() => {
       window.__PADEL__.setManualClock(true);
-      window.__PADEL__.startMode('quick', 'hard');
+      window.__PADEL__.startMode('tiebreak', 'normal');
       window.__PADEL__.setDemoAutopilot(true);
       window.__PADEL__.stepFrame(1 / 24);
     });
 
     console.log(`Capturing ${TOTAL_FRAMES} deterministic frames at ${FPS} fps...`);
     for (let i = 1; i <= TOTAL_FRAMES; i++) {
+      if (i === 380) {
+        await page.evaluate(() => {
+          window.__PADEL__.triggerScenario('smash_por_tres');
+          window.__PADEL__.setDemoAutopilot(true);
+        });
+      }
       await page.evaluate(() => window.__PADEL__.stepFrame(1 / 24));
       const { data } = await cdp.send('Page.captureScreenshot', {
         format: 'jpeg',
@@ -149,15 +155,21 @@ async function main() {
   }
 
   for (const [sec, outName] of [
-    ['5', 'frame-05s.png'],
-    ['13', 'frame-13s.png'],
-    ['20', 'frame-20s.png']
+    ['4', 'frame-04s.png'],
+    ['12', 'frame-12s.png'],
+    ['18', 'frame-18s.png']
   ]) {
+    const outPath = path.join(TMP_VIDEO_DIR, outName);
     execFileSync(
       'ffmpeg',
-      ['-y', '-ss', sec, '-i', OUT_MP4, '-frames:v', '1', path.join(TMP_VIDEO_DIR, outName)],
+      ['-y', '-ss', sec, '-i', OUT_MP4, '-frames:v', '1', outPath],
       { stdio: 'inherit' }
     );
+    const sz = fs.statSync(outPath).size;
+    console.log(`Verified ${outName}: ${(sz / 1024).toFixed(1)} KB`);
+    if (sz < 250 * 1024) {
+      throw new Error(`Extracted frame ${outName} looks blank or too small (${sz} bytes)`);
+    }
   }
 
   const probe = execFileSync(
