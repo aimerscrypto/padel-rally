@@ -1,0 +1,5 @@
+node_modules/
+screenshots/
+tmp-video/
+*.webm
+.DS_Store

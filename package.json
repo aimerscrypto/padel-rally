@@ -1,0 +1,21 @@
+{
+  "name": "padel-rally",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lightweight 3D Padel mini-game for the browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/rules.test.js",
+    "selfplay": "node tests/selfplay.mjs"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2",
+    "vite": "^6.4.6"
+  }
+}
